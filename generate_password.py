@@ -13,7 +13,7 @@ def generate_password(length, numbers_only=False):
     password = ''.join(random.choice(char_set) for _ in range(length))
     return password
 
-def generate_vertiv_password():
+def generate_work_password():
     char_set_letters = 'abcdefghkmnoprstwxzABCDEFGHJKLMNPQRTWXY'
     char_set_combined = 'abcdefghkmnoprstwxzABCDEFGHJKLMNPQRTWXY34689'
     char_set_numbers = '34689' # Define char_set_numbers
@@ -49,14 +49,14 @@ def generate_vertiv_password():
     return password
 
 if __name__ == '__main__':
-    parser = argparse.ArgumentParser(description='Generate random passwords with options for length, numbers-only, or a specific 14-character Vertiv format. The Vertiv format ensures a number is present in positions 2-3 and/or 5-7.')
+    parser = argparse.ArgumentParser(description='Generate random passwords with options for length, numbers-only, or a specific 14-character work format. The work format ensures a number is present in positions 2-3 and/or 5-7.')
     parser.add_argument('--length', type=int, default=16, help='Length of the password.')
     parser.add_argument('--numbers-only', action='store_true', help='Generate a password with only numbers.')
-    parser.add_argument('--vertiv-format', action='store_true', help='Generate a password in Vertiv format (14 characters, specific pattern).')
+    parser.add_argument('--work-format', action='store_true', help='Generate a password in work format (14 characters, specific pattern).')
     args = parser.parse_args()
 
-    if args.vertiv_format:
-        password = generate_vertiv_password()
+    if args.work_format:
+        password = generate_work_password()
     else:
         pw_len = args.length
         if pw_len < 1:
